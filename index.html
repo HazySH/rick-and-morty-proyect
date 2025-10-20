@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="shadow">
+        <div class="container-logo">
+            <img src="assets/Rick_and_Morty.png", alt="logo de la pagina">
+        </div>
+        <div class="container-titulo">
+            <h1>rick and morty</h1> 
+        </div>
+        <div>
+            <button id="dark-mode">Modo Oscuro</button>
+        </div>
+    </header>
+    <section id="container-personajes"></section>
+    <button id="load-more">Cargar más personajes </button>
+</body>
+<script>
+    async function get_personajes(){
+        const url='https://rickandmortyapi.com/api/character';
+        const response = await fetch (url)
+        const data = await response.json()
+        console.log(data)
+        const container = document.getElementById('container-personajes')
+        const personajes = data.results
+        personajes.forEach(element => {
+            console.log(element);
+            const container_personaje =document.createElement('div')
+            container_personaje.classList.add('personaje')
+            const img =document.createElement('img')
+            img.src = element.image
+            container_personaje.appendChild(img)
+            container.appendChild(container_personaje)
+
+        });
+        console.log('esto es el contenedor',container)
+
+    }
+    get_personajes()
+
+    const btn=document.getElementById("load-more")
+    function loadmore(){
+        console.log("Cargar más personajes");
+    }
+    btn.addEventListener("click",loadmore)
+    const btndarkmode = document.getElementById("dark-mode");
+    function toggledarkmode() {
+        document.body.classList.toggle("dark-mode");
+            if (document.body.classList.contains("dark-mode")) {
+                btndarkmode.textContent = "Modo Claro";
+                } else {
+                    btndarkmode.textContent = "Modo Oscuro";
+                        }}
+                             
+btndarkmode.addEventListener("click", toggledarkmode);
+</script>
+</html>
